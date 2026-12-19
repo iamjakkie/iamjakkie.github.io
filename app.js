@@ -65,8 +65,8 @@
       this.obsInterval = 0.08 + Math.random() * 0.12;
     }
 
-    update(dt) {
-      if (paused) return;
+    update(dt, force = false) {
+      if (paused && !force) return;
       this.age += dt;
 
       this.vx += (Math.random() - 0.5) * 40 * dt;
@@ -235,14 +235,12 @@
         spawnTrack();
       }
 
+      const beforeObs = obsCount;
       for (let i = tracks.length - 1; i >= 0; i--) {
         if (!tracks[i].update(dt)) {
           tracks.splice(i, 1);
         }
       }
-
-      const beforeObs = obsCount;
-      for (const t of tracks) { /* observations added in update */ }
       const newObs = obsCount - beforeObs;
       for (let i = 0; i < newObs; i++) {
         obsWindow.push(now);
@@ -281,13 +279,11 @@
     for (let i = 0; i < 3; i++) spawnTrack();
   });
 
+  for (let i = 0; i < 3; i++) spawnTrack();
   if (reduce) {
-    for (let i = 0; i < 3; i++) spawnTrack();
     for (let j = 0; j < 100; j++) {
-      for (const t of tracks) t.update(0.05);
+      for (const t of tracks) t.update(0.05, true);
     }
-  } else {
-    for (let i = 0; i < 3; i++) spawnTrack();
   }
 
   syncPause();
