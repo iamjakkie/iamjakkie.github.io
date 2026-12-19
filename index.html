@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jakkie · Navigation, Estimation & Geospatial Systems</title>
-<meta name="description" content="PhD candidate working on cooperative localization, building aviato.space from Wrocław, Poland. Navigation, state estimation, and geospatial intelligence systems, written primarily in Rust.">
-<meta property="og:title" content="Jakkie · Navigation, Estimation & Geospatial Systems">
-<meta property="og:description" content="Navigation, state estimation, and geospatial intelligence. PhD candidate, Wrocław.">
+<title>Jakkie · Data Engineering, Geospatial Systems & Navigation</title>
+<meta name="description" content="Data engineering, geospatial intelligence systems, and navigation research. 8+ years in large-scale data infrastructure on Databricks and lakehouse architectures. PhD candidate working on cooperative localization. Written primarily in Rust.">
+<meta property="og:title" content="Jakkie · Data Engineering, Geospatial Systems & Navigation">
+<meta property="og:description" content="Data engineering, geospatial intelligence, and navigation research. Wrocław, Poland.">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,9 +19,9 @@
 
 <header class="bar">
   <div class="wrap bar__in">
-    <a class="mark" href="#top" aria-label="Jakkie, back to top">Jakkie<span class="mark__sub">/ GNC</span></a>
+    <a class="mark" href="#top" aria-label="Jakkie, back to top">Jakkie</a>
     <nav aria-label="Primary">
-      <a href="#estimate">Estimate</a>
+      <a href="#viz">Spatial</a>
       <a href="#about">About</a>
       <a href="#work">Work</a>
       <a href="#log">Log</a>
@@ -35,50 +35,54 @@
 
 <main id="main">
   <section class="hero wrap" id="top">
-    <p class="doc mono">DOC JKK-TM-001 · REV C</p>
-    <h1>Knowing where things are when GPS stops helping.</h1>
+    <p class="doc mono">DOC JKK-TM-001 · REV D</p>
+    <h1>Data at scale. Space and time.</h1>
     <div class="hero__row">
-      <p class="lede">PhD candidate working on cooperative localization for GNSS-denied UAVs and swarms. Building <a href="https://aviato.space">aviato.space</a>. Background in large-scale data engineering. Current work sits at the intersection of navigation, state estimation, and geospatial intelligence, written primarily in Rust.</p>
+      <p class="lede">8+ years building large-scale data infrastructure on Databricks and lakehouse architectures. PhD candidate researching cooperative localization. Current work spans geospatial intelligence systems, navigation and state estimation, and numerical tooling in Rust.</p>
       <dl class="spec mono">
-        <div><dt>Focus</dt><dd>Navigation</dd></div>
+        <div><dt>Data</dt><dd>Lakehouse</dd></div>
+        <div><dt>Spatial</dt><dd>GEOINT</dd></div>
         <div><dt>Primary</dt><dd>Rust</dd></div>
-        <div><dt>Operator</dt><dd>Jakkie</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="est" id="estimate" aria-labelledby="est-h">
+  <section class="est" id="viz" aria-labelledby="viz-h">
     <div class="wrap est__grid">
       <div class="est__copy">
         <p class="kicker mono">FIG. 1 · LIVE</p>
-        <h2 id="est-h">Dead reckoning, honestly displayed.</h2>
-        <p>This is a position estimate with no GPS. The dot is where the filter thinks it is. The ellipse is the covariance. Watch it grow.</p>
+        <h2 id="viz-h">Spatial ingest and tracking.</h2>
+        <p>Simulated sensor feeds on an H3 hexagonal grid. Raw observations arrive with noise. Filtered tracks smooth the signal. Cell intensity shows aggregated activity.</p>
         <dl class="read mono">
-          <div><dt>Position σ</dt><dd id="r-sigma">1.3 m</dd></div>
-          <div><dt>NEES</dt><dd id="r-nees">2.9</dd></div>
-          <div><dt>Regime</dt><dd id="r-where">local</dd></div>
-          <div><dt>Filter</dt><dd id="r-state" class="ok">NOMINAL</dd></div>
+          <div><dt>Active tracks</dt><dd id="r-tracks">0</dd></div>
+          <div><dt>Active cells</dt><dd id="r-cells">0</dd></div>
+          <div><dt>Mean residual</dt><dd id="r-residual">0.0 m</dd></div>
+          <div><dt>Ingest rate</dt><dd id="r-rate" class="ok">0 obs/s</dd></div>
         </dl>
-        <div class="btns">
-          <button class="btn" id="fix" type="button">Get a GPS fix</button>
-          <button class="btn btn--ghost" id="pause" type="button" aria-pressed="false">Pause</button>
+        <div class="toggles mono">
+          <label><input type="checkbox" id="tog-grid" checked> H3 Grid</label>
+          <label><input type="checkbox" id="tog-obs" checked> Raw Obs</label>
+          <label><input type="checkbox" id="tog-tracks" checked> Tracks</label>
         </div>
-        <p class="note mono" id="note" role="status"></p>
+        <div class="btns">
+          <button class="btn btn--ghost" id="pause" type="button" aria-pressed="false">Pause</button>
+          <button class="btn btn--ghost" id="reset" type="button">Reset</button>
+        </div>
       </div>
       <figure class="scope">
-        <canvas id="scope" width="720" height="560" aria-label="Animated position estimate with a growing uncertainty ellipse"></canvas>
-        <figcaption class="mono"><span id="scale">scale: 1 m</span><span>frame: local ENU</span></figcaption>
+        <canvas id="scope" width="720" height="560" aria-label="H3 hexagonal spatial grid with simulated tracks and observations"></canvas>
+        <figcaption class="mono"><span id="scale">H3 res 7</span><span>projection: local</span></figcaption>
       </figure>
     </div>
   </section>
 
   <section class="about wrap" id="about" aria-labelledby="about-h">
-    <p class="kicker mono">§2 · OPERATOR</p>
+    <p class="kicker mono">§2 · BACKGROUND</p>
     <h2 id="about-h">Background.</h2>
     <div class="about__cols">
-      <p>PhD candidate working on cooperative localization, building <a href="https://aviato.space">aviato.space</a> from Wrocław, Poland. Before navigation: years in large-scale data infrastructure, Databricks, lakehouse architectures.</p>
-      <p>Current work sits at the intersection of navigation, state estimation, and geospatial intelligence. GNSS, inertial navigation, Kalman filtering, and cooperative localization for GNSS-denied UAVs and swarms.</p>
-      <p>Written primarily in Rust. Core math and data tooling from first principles rather than treating them as black boxes.</p>
+      <p>8+ years building large-scale data infrastructure. Databricks, lakehouse architectures, and production pipelines at scale. Currently based in Wrocław, Poland.</p>
+      <p>PhD candidate researching cooperative localization for GNSS-denied UAVs and swarms. GNSS, inertial navigation, Kalman filtering, and state estimation.</p>
+      <p>Building open-source spatial stacks: GeoParquet, H3, Arrow, DuckDB, DataFusion. Writing core math and data tooling in Rust from first principles.</p>
     </div>
   </section>
 
@@ -89,12 +93,12 @@
 
       <div class="focus-areas">
         <div class="focus-area">
-          <h3>Navigation & Estimation</h3>
-          <p>GNSS, inertial navigation, Kalman filtering, and cooperative localization for GNSS-denied UAVs and swarms.</p>
+          <h3>Data Engineering & Geospatial Systems</h3>
+          <p>Large-scale data infrastructure on Databricks and lakehouse architectures. Open-source spatial stacks with GeoParquet, H3, Arrow, DuckDB, and DataFusion for ADS-B interference mapping, SAR imagery, and AIS tracking.</p>
         </div>
         <div class="focus-area">
-          <h3>Geospatial & GEOINT Systems</h3>
-          <p>Open-source spatial lakehouses (GeoParquet, H3, Arrow, DuckDB, DataFusion, Databricks) for ADS-B GNSS interference mapping, SAR imagery, and AIS tracking.</p>
+          <h3>Navigation & State Estimation</h3>
+          <p>PhD research on cooperative localization. GNSS, inertial navigation, Kalman filtering, and state estimation for GNSS-denied UAVs and swarms.</p>
         </div>
         <div class="focus-area">
           <h3>Numerical & Systems Rust</h3>
@@ -105,11 +109,6 @@
       <table class="tbl mono">
         <thead><tr><th scope="col">Project</th><th scope="col">Description</th><th scope="col">Status</th></tr></thead>
         <tbody>
-          <tr>
-            <td><a href="https://aviato.space">aviato.space</a></td>
-            <td>Geospatial intelligence platform</td>
-            <td><span class="pill pill--ok">ACTIVE</span></td>
-          </tr>
           <tr>
             <td><a href="https://github.com/iamjakkie/numb.rs">numb.rs</a></td>
             <td>Numerical linear algebra in Rust</td>
@@ -150,7 +149,6 @@
     <h2 id="comms-h">Links.</h2>
     <div class="links">
       <a class="uplink mono" href="https://github.com/iamjakkie">github.com/iamjakkie <span aria-hidden="true">→</span></a>
-      <a class="uplink mono" href="https://aviato.space">aviato.space <span aria-hidden="true">→</span></a>
       <a class="uplink mono" href="https://x.com/iamjakkie">x.com/iamjakkie <span aria-hidden="true">→</span></a>
     </div>
   </section>
